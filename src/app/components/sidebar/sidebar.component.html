@@ -1,0 +1,59 @@
+<aside
+    class="w-64 h-full bg-light-primary text-light-on-primary min-h-screen flex flex-col border-r border-dark-outline-variant">
+    <div class="px-5 py-4 border-b border-dark-outline-variant flex items-center gap-3">
+        <div class="w-9 h-9 rounded bg-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-light-on-secondary"
+                aria-hidden="true">account_balance</span>
+        </div>
+        <div class="min-w-0">
+            <p class="font-title text-title-md text-light-on-primary leading-tight">Meridian LOS</p>
+            <p class="font-label text-label-sm text-dark-primary">Commercial Origination</p>
+        </div>
+    </div>
+
+    <nav aria-label="Primary Navigation" class="flex-1 px-3 py-4 flex flex-col gap-5 overflow-y-auto">
+        <div>
+            <a [href]="data.links.dashboard"
+                class="flex items-center gap-3 px-3 py-2 rounded bg-light-secondary text-light-on-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span class="font-label text-label-md">Dashboard</span>
+            </a>
+        </div>
+
+        @for (section of sections(); track section.title) {
+        <div>
+            <p class="font-label text-label-sm uppercase tracking-wider text-dark-primary px-3 mb-1.5">{{ section.title
+                }}</p>
+            <ul class="flex flex-col gap-0.5">
+                @for (item of section.items; track item.label) {
+                <li>
+                    <a [href]="item.href"
+                        class="flex items-center justify-between px-3 py-1.5 rounded hover:bg-dark-primary-container transition-colors duration-state-change"
+                        [class]="item.emphasis ? 'text-light-on-primary/90' : 'text-light-on-primary/80'">
+                        <span class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{{ item.icon
+                                }}</span>
+                            <span class="font-body text-body-sm">{{ item.label }}</span>
+                        </span>
+                        @if (item.count !== undefined) {
+                        <span class="tabular-nums" [class]="badgeClass(item)">{{ item.count | number }}</span>
+                        }
+                    </a>
+                </li>
+                }
+            </ul>
+        </div>
+        }
+    </nav>
+
+    <div class="p-3 border-t border-dark-outline-variant bg-dark-primary-container">
+        <label for="rbac-role-select" class="block font-label text-label-sm text-dark-primary mb-1">Active Role (RBAC
+            Preview)</label>
+        <select id="rbac-role-select" [(ngModel)]="rbac.role"
+            class="w-full rounded bg-light-primary border border-dark-outline-variant text-light-on-primary text-label-sm px-2.5 py-1.5 focus:border-dark-secondary focus:ring-1 focus:ring-dark-secondary">
+            @for (r of rbac.roles; track r.value) {
+            <option [value]="r.value">{{ r.label }}</option>
+            }
+        </select>
+    </div>
+</aside>

@@ -1,3 +1,110 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+@config "../tailwind.config.js";
+@layer base {
+  :root {
+    /* Fonts: Roboto for English; Kantumruy Pro takes over for Khmer glyphs. */
+    --font-sans: 'Roboto', 'Kantumruy Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Kantumruy Pro', ui-monospace, monospace;
+
+    /* Colours */
+    --color-brand-navy: 20 45 78; /* #142D4E */
+    --color-brand-blue: 37 99 235; /* #2563EB */
+    --color-success: 21 128 61; /* #15803D */
+    --color-on-success: 255 255 255; /* #FFFFFF */
+    --color-success-container: 220 252 231; /* #DCFCE7 */
+    --color-on-success-container: 20 83 45; /* #14532D */
+    --color-warning: 180 83 9; /* #B45309 */
+    --color-on-warning: 255 255 255; /* #FFFFFF */
+    --color-warning-container: 254 243 199; /* #FEF3C7 */
+    --color-on-warning-container: 120 53 15; /* #78350F */
+    --color-danger: 220 38 38; /* #DC2626 */
+    --color-on-danger: 255 255 255; /* #FFFFFF */
+    --color-danger-container: 254 226 226; /* #FEE2E2 */
+    --color-on-danger-container: 127 29 29; /* #7F1D1D */
+    --color-info: 29 78 216; /* #1D4ED8 */
+    --color-on-info: 255 255 255; /* #FFFFFF */
+    --color-info-container: 219 234 254; /* #DBEAFE */
+    --color-on-info-container: 30 58 138; /* #1E3A8A */
+    --color-light-primary: 20 45 78; /* #142D4E */
+    --color-light-on-primary: 255 255 255; /* #FFFFFF */
+    --color-light-primary-container: 235 241 255; /* #EBF1FF */
+    --color-light-on-primary-container: 20 45 78; /* #142D4E */
+    --color-light-secondary: 37 99 235; /* #2563EB */
+    --color-light-on-secondary: 255 255 255; /* #FFFFFF */
+    --color-light-secondary-container: 219 234 254; /* #DBEAFE */
+    --color-light-on-secondary-container: 30 58 138; /* #1E3A8A */
+    --color-light-tertiary: 71 85 105; /* #475569 */
+    --color-light-on-tertiary: 255 255 255; /* #FFFFFF */
+    --color-light-error: 220 38 38; /* #DC2626 */
+    --color-light-on-error: 255 255 255; /* #FFFFFF */
+    --color-light-error-container: 254 226 226; /* #FEE2E2 */
+    --color-light-on-error-container: 127 29 29; /* #7F1D1D */
+    --color-light-background: 248 250 252; /* #F8FAFC */
+    --color-light-on-background: 15 23 42; /* #0F172A */
+    --color-light-surface: 255 255 255; /* #FFFFFF */
+    --color-light-surface-dim: 241 245 249; /* #F1F5F9 */
+    --color-light-surface-bright: 255 255 255; /* #FFFFFF */
+    --color-light-surface-container-lowest: 255 255 255; /* #FFFFFF */
+    --color-light-surface-container-low: 248 250 252; /* #F8FAFC */
+    --color-light-surface-container: 241 245 249; /* #F1F5F9 */
+    --color-light-surface-container-high: 226 232 240; /* #E2E8F0 */
+    --color-light-surface-container-highest: 203 213 225; /* #CBD5E1 */
+    --color-light-on-surface: 15 23 42; /* #0F172A */
+    --color-light-surface-variant: 226 232 240; /* #E2E8F0 */
+    --color-light-on-surface-variant: 71 85 105; /* #475569 */
+    --color-light-outline: 100 116 139; /* #64748B */
+    --color-light-outline-variant: 226 232 240; /* #E2E8F0 */
+    --color-light-inverse-surface: 30 41 59; /* #1E293B */
+    --color-light-inverse-on-surface: 248 250 252; /* #F8FAFC */
+    --color-dark-primary: 176 200 241; /* #B0C8F1 */
+    --color-dark-on-primary: 20 45 78; /* #142D4E */
+    --color-dark-primary-container: 30 58 95; /* #1E3A5F */
+    --color-dark-on-primary-container: 213 227 255; /* #D5E3FF */
+    --color-dark-secondary: 147 197 253; /* #93C5FD */
+    --color-dark-on-secondary: 30 58 138; /* #1E3A8A */
+    --color-dark-secondary-container: 29 78 216; /* #1D4ED8 */
+    --color-dark-on-secondary-container: 219 234 254; /* #DBEAFE */
+    --color-dark-tertiary: 148 163 184; /* #94A3B8 */
+    --color-dark-on-tertiary: 15 23 42; /* #0F172A */
+    --color-dark-error: 252 165 165; /* #FCA5A5 */
+    --color-dark-on-error: 127 29 29; /* #7F1D1D */
+    --color-dark-error-container: 153 27 27; /* #991B1B */
+    --color-dark-on-error-container: 254 226 226; /* #FEE2E2 */
+    --color-dark-background: 15 23 42; /* #0F172A */
+    --color-dark-on-background: 248 250 252; /* #F8FAFC */
+    --color-dark-surface: 30 41 59; /* #1E293B */
+    --color-dark-surface-dim: 15 23 42; /* #0F172A */
+    --color-dark-surface-bright: 51 65 85; /* #334155 */
+    --color-dark-surface-container-lowest: 15 23 42; /* #0F172A */
+    --color-dark-surface-container-low: 30 41 59; /* #1E293B */
+    --color-dark-surface-container: 41 53 72; /* #293548 */
+    --color-dark-surface-container-high: 51 65 85; /* #334155 */
+    --color-dark-surface-container-highest: 71 85 105; /* #475569 */
+    --color-dark-on-surface: 248 250 252; /* #F8FAFC */
+    --color-dark-surface-variant: 51 65 85; /* #334155 */
+    --color-dark-on-surface-variant: 203 213 225; /* #CBD5E1 */
+    --color-dark-outline: 148 163 184; /* #94A3B8 */
+    --color-dark-outline-variant: 51 65 85; /* #334155 */
+    --color-dark-inverse-surface: 248 250 252; /* #F8FAFC */
+    --color-dark-inverse-on-surface: 15 23 42; /* #0F172A */
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}

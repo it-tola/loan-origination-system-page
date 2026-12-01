@@ -1,0 +1,72 @@
+<main class="flex-1 p-6 flex flex-col gap-6">
+
+  <!-- Title + actions -->
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h1 class="font-headline text-headline-lg text-light-on-surface">Loan Origination Overview</h1>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Real-time portfolio origination, underwriting SLA, and disbursement velocity across branches.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a [href]="data.links.queue" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">list_alt</span>
+        <span class="font-label text-label-lg">View Queue</span>
+      </a>
+      @if (canCreate()) {
+        <a [href]="data.links.newApp" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">New Application</span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <section aria-label="Dashboard Filters" class="bg-light-surface border border-light-outline-variant rounded-lg p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <label class="flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Date Range</span>
+      <select [(ngModel)]="filters.dateRange" class="rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-1.5 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+        @for (o of data.options.dateRanges; track o) { <option [value]="o">{{ o }}</option> }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Branch</span>
+      <select [(ngModel)]="filters.branch" class="rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-1.5 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+        @for (o of data.options.branches; track o) { <option [value]="o">{{ o }}</option> }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Loan Product</span>
+      <select [(ngModel)]="filters.product" class="rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-1.5 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+        @for (o of data.options.products; track o.value) { <option [value]="o.value">{{ o.label }}</option> }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Application Status</span>
+      <select [(ngModel)]="filters.status" class="rounded border border-light-outline-variant bg-light-surface text-body-sm text-light-on-surface px-3 py-1.5 focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+        @for (o of data.options.statuses; track o.value) { <option [value]="o.value">{{ o.label }}</option> }
+      </select>
+    </label>
+  </section>
+
+  <!-- KPI cards -->
+  <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+    @for (k of data.kpis; track k.label) {
+      <app-kpi-card [kpi]="k" />
+    }
+  </section>
+
+  <!-- Charts row 1 -->
+  <section aria-label="Origination Analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <app-trend-chart class="lg:col-span-6" [months]="data.months" [values]="data.applicationsByMonth" />
+    <app-status-distribution class="lg:col-span-3" [slices]="data.statusDistribution" />
+    <app-product-mix class="lg:col-span-3" [total]="data.productMix.total" [segments]="data.productMix.segments" />
+  </section>
+
+  <!-- Charts row 2 -->
+  <section aria-label="Disbursement and Decision Trends" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <app-disbursement-chart [months]="data.months" [values]="data.disbursedByMonth" />
+    <app-decision-chart [months]="data.months" [approved]="data.approvedByMonth" [rejected]="data.rejectedByMonth" />
+  </section>
+
+  <app-operational-queues />
+</main>

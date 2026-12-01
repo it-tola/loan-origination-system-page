@@ -1,0 +1,158 @@
+<section aria-label="Operational Queues" class="bg-light-surface border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+  <div class="px-5 pt-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Dashboard Tables">
+      @for (t of data.tabs; track t.id) {
+        <button type="button" role="tab" (click)="active.set(t.id)"
+                [attr.aria-selected]="active() === t.id"
+                class="px-3 py-2.5 border-b-2 font-label text-label-md whitespace-nowrap"
+                [class]="active() === t.id
+                  ? 'border-light-secondary text-light-secondary'
+                  : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface'">
+          {{ t.label }} ({{ counts()[t.id] }})
+        </button>
+      }
+    </div>
+    <a [href]="data.links.queue" class="pb-2 font-label text-label-sm text-light-secondary hover:underline">Open Full Queue →</a>
+  </div>
+
+  @switch (active()) {
+    @case ('recent-apps') {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Application No.</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Customer (CIF)</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Product</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">Requested Amount</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Status</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Assigned Officer</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            @for (a of recentApps(); track a.no) {
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="px-4 py-3 font-mono text-mono-sm text-light-secondary"><a [href]="data.links.detail" class="hover:underline">{{ a.no }}</a></td>
+                <td class="px-4 py-3 text-body-md text-light-on-surface">{{ a.customer }} <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ a.cif }}</span></td>
+                <td class="px-4 py-3 text-body-sm text-light-on-surface">{{ a.product }}</td>
+                <td class="px-4 py-3 text-body-md text-light-on-surface text-right tabular-nums">{{ a.amount | currency }}</td>
+                <td class="px-4 py-3"><app-status-badge [value]="a.status" /></td>
+                <td class="px-4 py-3 text-body-sm text-light-on-surface-variant">{{ a.officer }}</td>
+                <td class="px-4 py-3 text-right"><a [href]="data.links.detail" class="font-label text-label-sm text-light-secondary hover:underline">Inspect</a></td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="px-4 py-8 text-center text-body-sm text-light-on-surface-variant">No applications match the current filters or search.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('pending-kyc') {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">CIF</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Customer Name</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Masked National ID</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">KYC Status</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Submitted</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            @for (r of data.kyc; track r.cif) {
+              <tr>
+                <td class="px-4 py-3 font-mono text-mono-sm">{{ r.cif }}</td>
+                <td class="px-4 py-3 text-body-md">{{ r.name }}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm">{{ r.nationalId }}</td>
+                <td class="px-4 py-3"><app-status-badge [value]="r.status" /></td>
+                <td class="px-4 py-3 text-body-sm tabular-nums">{{ r.submitted }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('pending-uw') {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Application No.</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Customer</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Credit Score</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            @for (r of data.underwriting; track r.no) {
+              <tr>
+                <td class="px-4 py-3 font-mono text-mono-sm text-light-secondary">{{ r.no }}</td>
+                <td class="px-4 py-3 text-body-md">{{ r.customer }}</td>
+                <td class="px-4 py-3 text-body-md tabular-nums">{{ r.score }} (Grade {{ r.grade }})</td>
+                <td class="px-4 py-3 text-body-md text-right tabular-nums">{{ r.amount | currency }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('recent-disb') {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Transaction Ref</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Application No.</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Channel</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant text-right">Amount</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            @for (r of data.disbursements; track r.ref) {
+              <tr>
+                <td class="px-4 py-3 font-mono text-mono-sm">{{ r.ref }}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm">{{ r.no }}</td>
+                <td class="px-4 py-3 text-body-sm">{{ r.channel }}</td>
+                <td class="px-4 py-3 text-body-md text-right tabular-nums">{{ r.amount | currency }}</td>
+                <td class="px-4 py-3"><app-status-badge [value]="r.status" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @case ('recent-audit') {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Entity Type</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Action</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Actor</th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            @for (r of data.audit; track r.timestamp) {
+              <tr>
+                <td class="px-4 py-3 font-mono text-mono-sm">{{ r.entity }}</td>
+                <td class="px-4 py-3 text-body-sm">{{ r.action }}</td>
+                <td class="px-4 py-3 text-body-sm">{{ r.actor }}</td>
+                <td class="px-4 py-3 font-mono text-mono-sm tabular-nums">{{ r.timestamp }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</section>

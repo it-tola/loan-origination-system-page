@@ -1,0 +1,38 @@
+<header class="bg-light-surface border-b border-light-outline-variant px-6 py-3 flex items-center justify-between gap-4">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-light-on-surface-variant min-w-0">
+    <span class="font-label text-label-md">Meridian LOS</span>
+    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+    <span class="font-label text-label-md text-light-on-surface">Executive Dashboard</span>
+  </nav>
+
+  <div class="flex items-center gap-3">
+    <div class="relative hidden md:block w-72">
+      <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+      <input type="search" [(ngModel)]="filters.search" placeholder="Search App No., CIF, or customer..." aria-label="Global search"
+             class="w-full pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-body-sm text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary">
+    </div>
+
+    <button type="button" [attr.aria-label]="'Notifications (' + data.unreadCount + ' unread)'"
+            class="relative inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+      @if (data.unreadCount > 0) {
+        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-danger text-on-danger font-label text-label-sm flex items-center justify-center tabular-nums">{{ data.unreadCount }}</span>
+      }
+    </button>
+
+    <button type="button" aria-label="Help Center"
+            class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+    </button>
+
+    <div class="h-6 w-px bg-light-outline-variant"></div>
+
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">{{ data.user.initials }}</div>
+      <div class="hidden sm:block text-left">
+        <p class="font-label text-label-md text-light-on-surface leading-tight">{{ data.user.name }}</p>
+        <p class="font-label text-label-sm text-light-on-surface-variant">{{ rbac.role() }} · {{ data.user.branch }}</p>
+      </div>
+    </div>
+  </div>
+</header>

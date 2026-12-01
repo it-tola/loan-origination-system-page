@@ -10,7 +10,7 @@
     "serve:ssr:loan-origination-system-page": "node dist/loan-origination-system-page/server/server.mjs"
   },
   "private": true,
-  "packageManager": "npm@11.16.0",
+  "packageManager": "pnpm@12.15.0",
   "dependencies": {
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
@@ -28,6 +28,8 @@
     "@angular/build": "^21.2.31",
     "@angular/cli": "^21.2.31",
     "@angular/compiler-cli": "^21.2.0",
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
