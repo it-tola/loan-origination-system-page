@@ -18,7 +18,7 @@ import { OperationalQueuesComponent } from '../operational-queues/operational-qu
     DisbursementChart, DecisionChart, OperationalQueuesComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex flex-1 flex-col' },
+  host: { class: 'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain' },
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })

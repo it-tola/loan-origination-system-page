@@ -1,0 +1,433 @@
+<div class="min-h-screen bg-light-background lg:grid lg:grid-cols-12">
+  <!-- Institutional security overview -->
+  <aside
+    aria-label="Meridian LOS Security Overview"
+    class="hidden bg-light-primary text-light-on-primary lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:p-10"
+  >
+    <div class="flex items-center gap-3">
+      <div class="flex size-10 items-center justify-center rounded-lg bg-light-secondary text-light-on-secondary">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3" />
+        </svg>
+      </div>
+      <div>
+        <p class="font-title text-title-md text-light-on-primary">Meridian LOS</p>
+        <p class="font-label text-label-sm text-dark-primary">Commercial Origination</p>
+      </div>
+    </div>
+
+    <div class="my-auto max-w-md space-y-6">
+      <!-- <div class="inline-flex items-center gap-2 rounded-full border border-dark-outline-variant bg-dark-primary-container px-3 py-1">
+        <span class="size-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span class="font-mono text-mono-sm text-dark-on-primary-container">API · {{ apiUrl }}</span>
+      </div> -->
+
+      <h2 class="font-display text-display-lg text-light-on-primary">
+        Enterprise lending access control.
+      </h2>
+      <p class="font-body text-body-lg text-dark-on-primary-container/90">
+        Sign in with your assigned staff credentials to manage loan origination pipelines, customer KYC records, and role-based permissions.
+      </p>
+
+      <ul class="space-y-3 border-t border-dark-outline-variant pt-6 font-body text-body-sm text-dark-on-primary-container/85">
+        <li class="flex items-start gap-2.5">
+          <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-dark-secondary" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" />
+          </svg>
+          <span>In-memory JWT access tokens (15m) with rotating session refresh tokens.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-dark-secondary" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M9.661 2.237a.531.531 0 0 1 .678 0 11.947 11.947 0 0 0 7.078 2.749.5.5 0 0 1 .479.425c.069.52.104 1.05.104 1.59 0 5.162-3.26 9.563-7.834 11.256a.48.48 0 0 1-.332 0C5.26 16.564 2 12.163 2 7c0-.538.035-1.069.104-1.589a.5.5 0 0 1 .48-.425 11.947 11.947 0 0 0 7.077-2.75Z" clip-rule="evenodd" />
+          </svg>
+          <span>Automatic 5-attempt lockout protection with instant 6-digit email OTP unlock.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-dark-secondary" fill="currentColor" aria-hidden="true">
+            <path d="M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM1.49 15.326a.78.78 0 0 1-.358-.442 3 3 0 0 1 4.308-3.516 6.484 6.484 0 0 0-1.905 3.959c-.023.222-.014.442.025.654a4.97 4.97 0 0 1-2.07-.655ZM16.44 15.98a4.97 4.97 0 0 0 2.07-.654.78.78 0 0 0 .357-.442 3 3 0 0 0-4.308-3.517 6.484 6.484 0 0 1 1.907 3.96 2.32 2.32 0 0 1-.026.654ZM18 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM5.304 16.19a.844.844 0 0 1-.277-.71 5 5 0 0 1 9.947 0 .843.843 0 0 1-.277.71A6.975 6.975 0 0 1 10 18a6.974 6.974 0 0 1-4.696-1.81Z" />
+          </svg>
+          <span>Admin-provisioned user registration and fine-grained permission assignment.</span>
+        </li>
+      </ul>
+    </div>
+
+    <p class="font-label text-label-sm text-dark-tertiary">
+      Meridian Loan Origination System · Auth & RBAC Portal
+    </p>
+  </aside>
+
+  <!-- Main auth card -->
+  <main class="flex min-h-screen flex-col justify-center px-6 py-10 sm:px-10 lg:col-span-7">
+    <div class="mx-auto w-full max-w-md">
+      <!-- Compact mobile brand bar -->
+      <div class="mb-6 flex items-center gap-2.5 lg:hidden">
+        <div class="flex size-9 items-center justify-center rounded-lg bg-light-primary text-light-on-primary">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-title text-title-md text-light-on-surface">Meridian LOS</p>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Commercial Origination</p>
+        </div>
+      </div>
+
+      <section class="rounded-xl border border-light-outline-variant bg-light-surface p-6 shadow-sm sm:p-8">
+        @if (mode() === 'login') {
+          <header class="mb-6">
+            <p class="font-mono text-mono-sm uppercase tracking-wider text-light-secondary">Authentication</p>
+            <h1 id="login-heading" class="mt-1 font-headline text-headline-lg text-light-on-surface">
+              Sign in to Meridian LOS
+            </h1>
+            <p class="mt-1.5 font-body text-body-sm text-light-on-surface-variant">
+              Use your staff username or registered email address.
+            </p>
+          </header>
+
+          @if (alertStatus(); as statusMsg) {
+            <div
+              role="status"
+              aria-live="polite"
+              class="mb-5 flex items-start gap-2.5 rounded-lg border border-success/35 bg-success-container px-3.5 py-3 text-on-success-container"
+            >
+              <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+              </svg>
+              <p class="font-body text-body-sm">{{ statusMsg }}</p>
+            </div>
+          }
+
+          @if (alertError(); as errorMsg) {
+            <div
+              role="alert"
+              aria-live="assertive"
+              class="mb-5 flex items-start gap-2.5 rounded-lg border border-danger/35 bg-danger-container px-3.5 py-3 text-on-danger-container"
+            >
+              <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+              </svg>
+              <p class="font-body text-body-sm">{{ errorMsg }}</p>
+            </div>
+          }
+
+          <form
+            [formGroup]="loginForm"
+            (ngSubmit)="submitLogin()"
+            aria-labelledby="login-heading"
+            novalidate
+            class="space-y-4"
+          >
+            <div>
+              <label for="login-username" class="mb-1.5 block font-label text-label-md text-light-on-surface">
+                Username or email <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                #loginUsernameEl
+                id="login-username"
+                name="username"
+                type="text"
+                formControlName="username"
+                autocomplete="username"
+                spellcheck="false"
+                autocorrect="off"
+                autocapitalize="none"
+                enterkeyhint="next"
+                required
+                placeholder="admin or admin@localhost"
+                [attr.aria-invalid]="showLoginError(loginForm.controls.username)"
+                [attr.aria-describedby]="showLoginError(loginForm.controls.username) ? 'login-username-error' : null"
+                class="min-h-12 w-full rounded-lg border bg-light-surface px-3.5 py-2.5 font-body text-[1rem] text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
+                [class.border-danger]="showLoginError(loginForm.controls.username)"
+                [class.border-light-outline]="!showLoginError(loginForm.controls.username)"
+              />
+              @if (showLoginError(loginForm.controls.username)) {
+                <p id="login-username-error" class="mt-1.5 font-body text-body-sm text-danger">
+                  Enter your username or registered email address.
+                </p>
+              }
+            </div>
+
+            <div>
+              <label for="login-password" class="mb-1.5 block font-label text-label-md text-light-on-surface">
+                Password <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  #loginPasswordEl
+                  id="login-password"
+                  name="password"
+                  [type]="showLoginPassword() ? 'text' : 'password'"
+                  formControlName="password"
+                  autocomplete="current-password"
+                  enterkeyhint="done"
+                  required
+                  [attr.aria-invalid]="showLoginError(loginForm.controls.password)"
+                  [attr.aria-describedby]="showLoginError(loginForm.controls.password) ? 'login-password-error' : null"
+                  class="min-h-12 w-full rounded-lg border bg-light-surface py-2.5 pl-3.5 pr-12 font-body text-[1rem] text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
+                  [class.border-danger]="showLoginError(loginForm.controls.password)"
+                  [class.border-light-outline]="!showLoginError(loginForm.controls.password)"
+                />
+                <button
+                  type="button"
+                  (click)="toggleShowPassword()"
+                  [attr.aria-pressed]="showLoginPassword()"
+                  [attr.aria-label]="showLoginPassword() ? 'Hide password' : 'Show password'"
+                  class="absolute right-1.5 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"
+                >
+                  @if (showLoginPassword()) {
+                    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l14 14M8.5 8.5a2.12 2.12 0 0 0 3 3M6.3 6.3A7.7 7.7 0 0 0 2 10c1.3 2.9 4.3 5 8 5 1.4 0 2.7-.3 3.8-.9M9.9 5c3.7 0 6.7 2.1 8.1 5a8.5 8.5 0 0 1-1.9 2.7" />
+                    </svg>
+                  } @else {
+                    <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2 10c1.4-2.9 4.4-5 8-5s6.6 2.1 8 5c-1.4 2.9-4.4 5-8 5s-6.6-2.1-8-5Z" />
+                      <circle cx="10" cy="10" r="2.2" />
+                    </svg>
+                  }
+                </button>
+              </div>
+              @if (showLoginError(loginForm.controls.password)) {
+                <p id="login-password-error" class="mt-1.5 font-body text-body-sm text-danger">
+                  Password is required to sign in.
+                </p>
+              }
+            </div>
+
+            <!-- Optional session metadata -->
+            <div class="pt-1">
+              <button
+                type="button"
+                (click)="toggleSessionMeta()"
+                [attr.aria-expanded]="showSessionMeta()"
+                aria-controls="session-meta-panel"
+                class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  class="size-3.5 transition-transform duration-state-change"
+                  [class.rotate-90]="showSessionMeta()"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 4l4 4-4 4" />
+                </svg>
+                <span>Session metadata (optional)</span>
+              </button>
+
+              @if (showSessionMeta()) {
+                <div
+                  id="session-meta-panel"
+                  class="mt-3 space-y-3 rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3.5"
+                >
+                  <div>
+                    <label for="login-device-name" class="mb-1 block font-label text-label-sm text-light-on-surface">
+                      Device name
+                    </label>
+                    <input
+                      id="login-device-name"
+                      name="deviceName"
+                      type="text"
+                      formControlName="deviceName"
+                      autocomplete="off"
+                      placeholder="Auto-detected from browser if left blank"
+                      class="min-h-11 w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline"
+                    />
+                  </div>
+                  <div>
+                    <label for="login-location" class="mb-1 block font-label text-label-sm text-light-on-surface">
+                      Location note
+                    </label>
+                    <input
+                      id="login-location"
+                      name="location"
+                      type="text"
+                      formControlName="location"
+                      autocomplete="off"
+                      aria-describedby="login-location-hint"
+                      placeholder="e.g. HQ Branch #001"
+                      class="min-h-11 w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline"
+                    />
+                    <p id="login-location-hint" class="mt-1 font-body text-label-sm text-light-on-surface-variant">
+                      Client-reported metadata for session history only.
+                    </p>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="submitting()"
+              class="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-light-primary px-4 py-2.5 font-label text-label-lg text-light-on-primary shadow-sm transition-colors hover:bg-light-secondary disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              @if (submitting()) {
+                <span class="size-4 animate-spin rounded-full border-2 border-light-on-primary/30 border-t-light-on-primary" aria-hidden="true"></span>
+                <span>Signing in...</span>
+              } @else {
+                <span>Sign In</span>
+              }
+            </button>
+          </form>
+
+          <div class="mt-6 flex flex-col gap-3 border-t border-light-outline-variant pt-5">
+            <button
+              type="button"
+              (click)="switchToOtp()"
+              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-light-outline-variant bg-light-surface px-3.5 py-2 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low"
+            >
+              Account locked? Verify email OTP
+            </button>
+            <p class="text-center font-body text-label-sm text-light-on-surface-variant">
+              New user accounts are registered by an administrator under User &amp; Access Management after sign-in.
+            </p>
+          </div>
+        } @else {
+          <header class="mb-6">
+            <p class="font-mono text-mono-sm uppercase tracking-wider text-warning">Account Recovery</p>
+            <h1 id="otp-heading" class="mt-1 font-headline text-headline-lg text-light-on-surface">
+              Unlock locked account
+            </h1>
+            <p class="mt-1.5 font-body text-body-sm text-light-on-surface-variant">
+              Verify the 6-digit code sent to your registered email address to unlock your account immediately.
+            </p>
+          </header>
+
+          @if (alertStatus(); as statusMsg) {
+            <div
+              role="status"
+              aria-live="polite"
+              class="mb-5 flex items-start gap-2.5 rounded-lg border border-success/35 bg-success-container px-3.5 py-3 text-on-success-container"
+            >
+              <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+              </svg>
+              <p class="font-body text-body-sm">{{ statusMsg }}</p>
+            </div>
+          }
+
+          @if (alertError(); as errorMsg) {
+            <div
+              role="alert"
+              aria-live="assertive"
+              class="mb-5 flex items-start gap-2.5 rounded-lg border border-danger/35 bg-danger-container px-3.5 py-3 text-on-danger-container"
+            >
+              <svg viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd" />
+              </svg>
+              <p class="font-body text-body-sm">{{ errorMsg }}</p>
+            </div>
+          }
+
+          <form
+            [formGroup]="otpForm"
+            (ngSubmit)="submitOtp()"
+            aria-labelledby="otp-heading"
+            novalidate
+            class="space-y-4"
+          >
+            <div>
+              <label for="otp-username" class="mb-1.5 block font-label text-label-md text-light-on-surface">
+                Username or email <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                #otpUsernameEl
+                id="otp-username"
+                name="username"
+                type="text"
+                formControlName="username"
+                autocomplete="username"
+                spellcheck="false"
+                autocorrect="off"
+                autocapitalize="none"
+                enterkeyhint="next"
+                required
+                [attr.aria-invalid]="showOtpError(otpForm.controls.username)"
+                [attr.aria-describedby]="showOtpError(otpForm.controls.username) ? 'otp-username-error' : null"
+                class="min-h-12 w-full rounded-lg border bg-light-surface px-3.5 py-2.5 font-body text-[1rem] text-light-on-surface focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
+                [class.border-danger]="showOtpError(otpForm.controls.username)"
+                [class.border-light-outline]="!showOtpError(otpForm.controls.username)"
+              />
+              @if (showOtpError(otpForm.controls.username)) {
+                <p id="otp-username-error" class="mt-1.5 font-body text-body-sm text-danger">
+                  Username or email is required.
+                </p>
+              }
+            </div>
+
+            <div>
+              <label for="otp-code" class="mb-1 block font-label text-label-md text-light-on-surface">
+                6-digit verification code <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <p id="otp-code-hint" class="mb-1.5 font-body text-label-sm text-light-on-surface-variant">
+                Valid for 10 minutes (up to 5 attempts).
+              </p>
+              <input
+                #otpCodeEl
+                id="otp-code"
+                name="otp"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="\d{6}"
+                maxlength="6"
+                formControlName="otp"
+                enterkeyhint="done"
+                required
+                placeholder="123456"
+                [attr.aria-invalid]="showOtpError(otpForm.controls.otp)"
+                [attr.aria-describedby]="showOtpError(otpForm.controls.otp) ? 'otp-code-hint otp-code-error' : 'otp-code-hint'"
+                class="min-h-12 w-full rounded-lg border bg-light-surface px-3.5 py-2.5 font-mono text-[1.125rem] tracking-[0.25em] text-light-on-surface placeholder:tracking-normal placeholder:text-light-outline focus:border-light-secondary focus:ring-1 focus:ring-light-secondary"
+                [class.border-danger]="showOtpError(otpForm.controls.otp)"
+                [class.border-light-outline]="!showOtpError(otpForm.controls.otp)"
+              />
+              @if (showOtpError(otpForm.controls.otp)) {
+                <p id="otp-code-error" class="mt-1.5 font-body text-body-sm text-danger">
+                  Enter the 6-digit numeric verification code.
+                </p>
+              }
+            </div>
+
+            <button
+              type="submit"
+              [disabled]="submitting()"
+              class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-light-primary px-4 py-2.5 font-label text-label-lg text-light-on-primary shadow-sm transition-colors hover:bg-light-secondary disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              @if (submitting()) {
+                <span class="size-4 animate-spin rounded-full border-2 border-light-on-primary/30 border-t-light-on-primary" aria-hidden="true"></span>
+                <span>Verifying...</span>
+              } @else {
+                <span>Verify &amp; Unlock Account</span>
+              }
+            </button>
+          </form>
+
+          <div class="mt-5 flex flex-col gap-2.5 border-t border-light-outline-variant pt-5 sm:flex-row">
+            <button
+              type="button"
+              (click)="resendOtp()"
+              [disabled]="resendingOtp() || resendCooldown() > 0"
+              class="inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-light-outline-variant bg-light-surface px-3 py-2 font-label text-label-md text-light-on-surface transition-colors hover:bg-light-surface-container-low disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              @if (resendingOtp()) {
+                Sending code...
+              } @else if (resendCooldown() > 0) {
+                Resend code ({{ resendCooldown() }}s)
+              } @else {
+                Resend verification code
+              }
+            </button>
+            <button
+              type="button"
+              (click)="switchToLogin()"
+              class="inline-flex min-h-11 items-center justify-center rounded-lg border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-md text-light-on-surface-variant transition-colors hover:bg-light-surface-container-low hover:text-light-on-surface"
+            >
+              Back to Sign In
+            </button>
+          </div>
+        }
+      </section>
+    </div>
+  </main>
+</div>

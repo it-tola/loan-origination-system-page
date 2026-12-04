@@ -9,13 +9,37 @@ import { Rbac } from '../../models/rbac';
   selector: 'app-sidebar',
   imports: [FormsModule, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block shrink-0' },
+  host: { class: 'block h-dvh shrink-0' },
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css',
 })
 export class SidebarComponent {
   protected readonly data = inject(DashboardData);
   protected readonly rbac = inject(Rbac);
+
+  private readonly icons: Record<string, string> = {
+    folder_open: 'fa-folder-open',
+    add_circle: 'fa-circle-plus',
+    edit_note: 'fa-pen-to-square',
+    hourglass_top: 'fa-hourglass-half',
+    check_circle: 'fa-circle-check',
+    cancel: 'fa-circle-xmark',
+    group: 'fa-users',
+    verified_user: 'fa-user-shield',
+    inventory_2: 'fa-boxes-stacked',
+    analytics: 'fa-chart-line',
+    gavel: 'fa-gavel',
+    contract: 'fa-file-contract',
+    payments: 'fa-money-bill-transfer',
+    description: 'fa-file-lines',
+    policy: 'fa-scale-balanced',
+    hub: 'fa-diagram-project',
+    settings: 'fa-gear',
+  };
+
+  protected iconClass(icon: string): string {
+    return this.icons[icon] ?? 'fa-circle';
+  }
 
   /** Sections/items filtered by the active role; sections with no visible items are dropped. */
   protected readonly sections = computed(() =>

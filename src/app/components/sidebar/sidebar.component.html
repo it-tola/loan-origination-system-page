@@ -1,9 +1,8 @@
 <aside
-    class="w-64 h-full bg-light-primary text-light-on-primary min-h-screen flex flex-col border-r border-dark-outline-variant">
+    class="w-64 h-full bg-light-primary text-light-on-primary flex flex-col border-r border-dark-outline-variant">
     <div class="px-5 py-4 border-b border-dark-outline-variant flex items-center gap-3">
         <div class="w-9 h-9 rounded bg-light-secondary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px] text-light-on-secondary"
-                aria-hidden="true">account_balance</span>
+            <i class="fa-solid fa-building-columns text-[18px] text-light-on-secondary" aria-hidden="true"></i>
         </div>
         <div class="min-w-0">
             <p class="font-title text-title-md text-light-on-primary leading-tight">Meridian LOS</p>
@@ -15,7 +14,7 @@
         <div>
             <a [href]="data.links.dashboard"
                 class="flex items-center gap-3 px-3 py-2 rounded bg-light-secondary text-light-on-secondary">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <i class="fa-solid fa-gauge-high text-[16px]" aria-hidden="true"></i>
                 <span class="font-label text-label-md">Dashboard</span>
             </a>
         </div>
@@ -31,8 +30,8 @@
                         class="flex items-center justify-between px-3 py-1.5 rounded hover:bg-dark-primary-container transition-colors duration-state-change"
                         [class]="item.emphasis ? 'text-light-on-primary/90' : 'text-light-on-primary/80'">
                         <span class="flex items-center gap-2.5">
-                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{{ item.icon
-                                }}</span>
+                            <i class="fa-solid text-[16px]" [class]="'fa-solid text-[16px] ' + iconClass(item.icon)"
+                                aria-hidden="true"></i>
                             <span class="font-body text-body-sm">{{ item.label }}</span>
                         </span>
                         @if (item.count !== undefined) {
